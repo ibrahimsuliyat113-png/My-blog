@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About">
+  <article class="about wrapper">
+    <h1>About</h1>
+
+    <div class="prose">
+      <p>
+        <em
+          >This is placeholder text — replace it with your own story whenever
+          you're ready.</em
+        >
+      </p>
+
+      <p>
+        Hello, and welcome to The Quiet Draft. This is the space where I write
+        about the things I'm learning, the ideas I'm chewing on, and the small
+        craft decisions that add up over time. Consider this page a friendly
+        introduction to who's behind the words.
+      </p>
+
+      <p>
+        You can use this section to share a little about yourself: what you do,
+        why you started writing here, and what readers can expect to find. Keep
+        it warm and human — a few honest sentences go a long way.
+      </p>
+
+      <h2>What you'll find here</h2>
+
+      <p>
+        A mix of essays, notes, and the occasional half-formed thought. I
+        publish when I have something worth saying rather than on a fixed
+        schedule, so every post is meant to earn its place.
+      </p>
+
+      <h2>Say hello</h2>
+
+      <p>
+        The best posts often start as replies to a good question. If something
+        here resonates — or if you disagree — I'd genuinely love to hear from
+        you. Add your preferred contact details here so readers know how to
+        reach you.
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .about {
+    max-width: var(--content-width);
+    padding-block: 3rem 1rem;
+  }
+
+  .about > h1 {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    margin: 0 0 1.5rem;
+  }
+
+  .prose {
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+
+  .prose > * {
+    margin-top: 0;
+    margin-bottom: 1.4rem;
+  }
+
+  .prose > *:last-child {
+    margin-bottom: 0;
+  }
+
+  .prose h2 {
+    font-size: 1.6rem;
+    margin-top: 2.6rem;
+    margin-bottom: 0.25rem;
+  }
+</style>

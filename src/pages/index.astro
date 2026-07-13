@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+
+// Load all posts and sort newest first.
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+// A post's URL uses its optional `slug` frontmatter, else the file name.
+const postUrl = (post: (typeof posts)[number]) =>
+  `/posts/${post.data.slug ?? post.id}`;
+---
+
+<BaseLayout title="The Quiet Draft">
+  <section class="hero wrapper">
+    <h1 class="hero-title">The Quiet Draft</h1>
+    <p class="hero-sub">
+      Unhurried notes on writing, craft, and the small habits that make a
+      difference.
+    </p>
+  </section>
+
+  <section class="wrapper posts">
+    {
+      posts.length === 0 ? (
+        <p class="empty">No posts yet. Add a Markdown file to get started.</p>
+      ) : (
+        <div class="grid">
+          {posts.map((post) => (
+            <PostCard
+              href={postUrl(post)}
+              title={post.data.title}
+              excerpt={post.data.excerpt}
+              date={post.data.date}
+              image={post.data.image}
+              imageAlt={post.data.imageAlt}
+            />
+          ))}
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    max-width: var(--content-width);
+    text-align: center;
+    padding-block: 4rem 2.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    margin: 0 0 1rem;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--color-text-muted);
+    margin: 0 auto;
+    max-width: 34rem;
+  }
+
+  .posts {
+    padding-bottom: 2rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: 1.75rem;
+  }
+
+  .empty {
+    text-align: center;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 32rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .hero {
+      padding-block: 2.5rem 1.5rem;
+    }
+  }
+</style>
